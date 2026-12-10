@@ -3,10 +3,10 @@
 @section('content')
   @if ($registration->is_international)
     <p style="margin:0 0 16px;">Dear <strong>{{ $registration->title }} {{ $registration->fullname }}</strong>,</p>
-    <p style="margin:0 0 20px;">Thank you for registering for <strong>SIRHCM 2026</strong>. Please complete your online payment using the link below.</p>
+    <p style="margin:0 0 20px;">Thank you for registering for <strong>VSIR 2027</strong>. Please complete your online payment using the link below.</p>
   @else
     <p style="margin:0 0 16px;">Kính gửi <strong>{{ $registration->title }} {{ $registration->fullname }}</strong>,</p>
-    <p style="margin:0 0 20px;">Cảm ơn Quý Đại biểu đã đăng ký <strong>SIRHCM 2026</strong>. Vui lòng hoàn tất thanh toán online qua liên kết bên dưới.</p>
+    <p style="margin:0 0 20px;">Cảm ơn Quý Đại biểu đã đăng ký <strong>VSIR 2027</strong>. Vui lòng hoàn tất thanh toán online qua liên kết bên dưới.</p>
   @endif
 
   @include('emails.registration._details')
@@ -22,6 +22,6 @@
 
   <p style="margin:24px 0 0;">
     {{ $registration->is_international ? 'Best regards' : 'Trân trọng' }},<br>
-    <strong>SIRHCM 2026 Secretariat</strong>
+    <strong>VSIR 2027 Secretariat</strong>
   </p>
 @endsection

@@ -22,7 +22,7 @@ class AbstractSubmissionTest extends TestCase
         $response = $this->get(route('registration.abstract-submission'));
 
         $response->assertOk();
-        $response->assertSee('Đang cập nhật');
+        $response->assertSee('Bài báo cáo tóm tắt');
     }
 
     public function test_domestic_abstract_submission_creates_record(): void
@@ -50,11 +50,11 @@ class AbstractSubmissionTest extends TestCase
         ]);
 
         $response->assertOk();
-        $response->assertSee('SIRHCM26-A0001');
+        $response->assertSee('VSIR27-A0001');
 
         $this->assertDatabaseHas('abstract_submissions', [
             'email' => 'abstract@example.com',
-            'submission_code' => 'SIRHCM26-A0001',
+            'submission_code' => 'VSIR27-A0001',
             'status' => 'submitted',
         ]);
 

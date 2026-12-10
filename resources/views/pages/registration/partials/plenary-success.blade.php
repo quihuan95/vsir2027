@@ -5,11 +5,9 @@
   <link rel="stylesheet" href="{{ Storage::url('css/registration-payment-result.css') }}" type="text/css">
 @endpush
 
+@section('heading', 'Đăng ký tham dự')
+@section('subtitle', 'Registration')
 @section('content')
-  @include('pages.registration.partials.breadcrumb', [
-    'breadcrumbCurrent' => $registration->is_international ? 'Registration Successful' : 'Đăng ký thành công',
-  ])
-
   <section class="registration-result about-section spad">
     @component('pages.registration.partials.payment-result-card', [
       'iconClass' => 'success',
@@ -20,11 +18,11 @@
       @if ($registration->is_international)
         <p>Thank you for registering for <strong>{{ config('registration.event.name_en') }}</strong>.</p>
         <p>You will be receiving an email shortly to confirm the registration.</p>
-        <p>If you require additional assistance, please contact us at <a href="mailto:sirhcm2024@gmail.com">sirhcm2024@gmail.com</a>.</p>
+        <p>If you require additional assistance, please contact us at <a href="mailto:info@vsir.vn">info@vsir.vn</a>.</p>
       @else
         <p>Cảm ơn Quý Đại biểu đã đăng ký <strong>{{ config('registration.event.name_vi') }}</strong>.</p>
         <p>Quý Đại biểu sẽ nhận được email thông báo về việc xác nhận đăng ký.</p>
-        <p>Nếu Quý Đại biểu cần hỗ trợ thêm, vui lòng liên hệ với chúng tôi qua email: <a href="mailto:sirhcm2024@gmail.com">sirhcm2024@gmail.com</a>.</p>
+        <p>Nếu Quý Đại biểu cần hỗ trợ thêm, vui lòng liên hệ với chúng tôi qua email: <a href="mailto:info@vsir.vn">info@vsir.vn</a>.</p>
       @endif
       @if ($registration->guest_code)
         <p><strong>{{ $registration->is_international ? 'Registration ID' : 'Mã đăng ký' }}:</strong> {{ $registration->guest_code }}</p>

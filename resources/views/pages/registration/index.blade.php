@@ -6,7 +6,6 @@
 @endpush
 
 @section('content')
-  @include('pages.registration.partials.breadcrumb')
   <section class="about-section spad registration-hub"
            x-data="registrationHub({
              registration: {
@@ -61,7 +60,7 @@
                 <h4 class="registration-choice-card__title">Nộp abstract</h4>
                 <p class="registration-choice-card__sub">Abstract Submission</p>
                 <p class="registration-choice-card__desc">
-                  Gửi bài báo cáo tóm tắt, CV và tài liệu đính kèm. Hạn: 01/09/2026 23:59 (GMT+7).
+                  Gửi bài báo cáo tóm tắt, CV và tài liệu đính kèm. Hạn: 10/03/2027 23:59 (GMT+7).
                 </p>
                 <span class="registration-choice-card__action">Chọn thẻ này →</span>
               </button>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ ($isInternational ?? false) || request()->query('lang') === 'en' ? 'en' : 'vi' }}">
 
 <head>
   <meta charset="UTF-8">
@@ -21,9 +21,19 @@
   <link rel="stylesheet" href="{{ Storage::url('css/magnific-popup.css')}}" type="text/css">
   <link rel="stylesheet" href="{{ Storage::url('css/slicknav.min.css')}}" type="text/css">
   <link rel="stylesheet" href="{{ Storage::url('css/style.css') }}?v={{ @filemtime(storage_path('app/public/css/style.css')) }}" type="text/css">
+  <style>
+    @media (min-width: 1036px) {
+      .header-section .nav-menu, .header-section .mainmenu { width: 100%; }
+      .header-section .mainmenu > ul { display: flex; align-items: center; justify-content: space-between; }
+      .header-section .mainmenu > ul > li { margin: 0; }
+      .header-section .mainmenu > ul > li > a { padding-left: 4px; padding-right: 4px; }
+      .header-section .mainmenu li:focus-within > .dropdown { visibility: visible; opacity: 1; top: 100%; }
+    }
+  </style>
   @stack('styles')
   @stack('header')
   @vite(['resources/css/app.css', 'resources/js/app.js'])
+  <link rel="stylesheet" href="{{ asset('css/congress.css') }}?v={{ filemtime(public_path('css/congress.css')) }}">
 </head>
 
 <body>
@@ -32,7 +42,22 @@
     <div class="loader"></div>
   </div>
   @include('components.header')
-  @yield('content')
+  <main id="main-content" class="{{ request()->routeIs('home') ? 'congress-home' : 'congress-page' }}">
+    @unless(request()->routeIs('home'))
+      <header class="page-heading">
+        <div class="page-width">
+          <a class="home-link" href="{{ route('home') }}">VSIR 2027</a>
+          <h1>@yield('heading', $__env->yieldContent('title'))</h1>
+          @hasSection('subtitle')<p>@yield('subtitle')</p>@endif
+        </div>
+      </header>
+      <div class="page-width page-content">
+        @yield('content')
+      </div>
+    @else
+      @yield('content')
+    @endunless
+  </main>
   @include('components.footer')
 
   <script src="{{ Storage::url('js/jquery-3.3.1.min.js')}}"></script>

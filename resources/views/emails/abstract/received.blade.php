@@ -6,14 +6,14 @@
       Kính gửi <strong>{{ $submission->title }} {{ $submission->fullname }}</strong>,
     </p>
     <p style="margin:0 0 20px;">
-      Ban Tổ chức xác nhận đã nhận abstract của Quý Đại biểu cho <strong>SIRHCM 2026</strong>.
+      Ban Tổ chức xác nhận đã nhận abstract của Quý Đại biểu cho <strong>VSIR 2027</strong>.
     </p>
   @else
     <p style="margin:0 0 16px;color:#171822;">
       Dear <strong>{{ $submission->title }} {{ $submission->fullname }}</strong>,
     </p>
     <p style="margin:0 0 20px;">
-      This email confirms receipt of your abstract submission for <strong>SIRHCM 2026</strong>.
+      This email confirms receipt of your abstract submission for <strong>VSIR 2027</strong>.
     </p>
   @endif
 
@@ -30,12 +30,12 @@
 
   <p style="margin:0 0 16px;">
     {{ $submission->isDomestic()
-        ? 'Kết quả chấp nhận abstract dự kiến công bố trước 15/09/2026.'
-        : 'Abstract acceptance results are expected to be announced by 15/09/2026.' }}
+        ? 'Kết quả chấp nhận abstract dự kiến công bố trước 15/03/2027.'
+        : 'Abstract acceptance results are expected to be announced by 15/03/2027.' }}
   </p>
 
   <p style="margin:24px 0 0;color:#171822;">
     {{ $submission->isDomestic() ? 'Trân trọng' : 'Best regards' }},<br>
-    <strong>SIRHCM 2026 Secretariat</strong>
+    <strong>VSIR 2027 Secretariat</strong>
   </p>
 @endsection

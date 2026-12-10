@@ -158,10 +158,10 @@ class Registration extends Model
     public function getEmailSubjectAttribute(): string
     {
         if ($this->is_international) {
-            return "SIRHCM 2026 Registration Confirmation – {$this->title} {$this->fullname}";
+            return "VSIR 2027 Registration Confirmation – {$this->title} {$this->fullname}";
         }
 
-        return "Xác nhận đăng ký SIRHCM 2026 – {$this->title} {$this->fullname}";
+        return "Xác nhận đăng ký VSIR 2027 – {$this->title} {$this->fullname}";
     }
 
     public function getRegistrationChannelAttribute(): string
@@ -226,7 +226,7 @@ class Registration extends Model
 
     public static function generateGuestCode(): string
     {
-        $prefix = config('registration.guest_code_prefix', 'SIRHCM26-R');
+        $prefix = config('registration.guest_code_prefix', 'VSIR27-R');
         $sequence = static::withTrashed()->count() + 1;
 
         return sprintf('%s%04d', $prefix, $sequence);

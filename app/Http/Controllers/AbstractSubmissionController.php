@@ -41,22 +41,23 @@ class AbstractSubmissionController extends Controller implements HasMiddleware
         $isInternational = $request->isInternational();
 
         $submission = DB::transaction(function () use ($request, $isInternational) {
+            $birthdate = $request->date('birthdate');
             $submission = AbstractSubmission::create([
                 'submission_code' => AbstractSubmission::generateSubmissionCode(),
                 'locale' => $isInternational ? 'en' : 'vi',
                 'presenter_scope' => $isInternational ? 'international' : 'domestic',
-                'abstract_category' => $request->input('abstract_category'),
+                'abstract_category' => $request->input('abstract_category') === 'Others' ? $request->input('topic_other') : $request->input('abstract_category'),
                 'title' => $request->input('title') === 'other'
                     ? $request->input('titleOther')
                     : $request->input('title'),
                 'fullname' => $request->input('fullname'),
                 'affiliation' => $request->input('affiliation'),
                 'position' => $request->input('position'),
-                'day' => $request->input('day'),
-                'month' => $request->input('month'),
-                'year' => $request->input('year'),
+                'day' => $birthdate?->day ?? $request->input('day'),
+                'month' => $birthdate?->month ?? $request->input('month'),
+                'year' => $birthdate?->year ?? $request->input('year'),
                 'citizen_id' => $isInternational ? null : $request->input('citizen_id'),
-                'country' => $isInternational ? $request->input('country') : 'VN',
+                'country' => $isInternational ? $request->input('country') : $request->input('country', 'VN'),
                 'phone' => $request->input('phone'),
                 'email' => $request->input('email'),
                 'dietary' => $request->input('dietary') === 'other'

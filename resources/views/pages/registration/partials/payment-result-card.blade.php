@@ -14,7 +14,7 @@
         <i class="fa fa-exclamation-triangle"></i>
       @endif
     </div>
-    <h1 class="payment-title {{ $titleClass }}">{{ $title }}</h1>
+    <h2 class="payment-title {{ $titleClass }}">{{ $title }}</h2>
     <div class="payment-message">
       {{ $slot }}
     </div>

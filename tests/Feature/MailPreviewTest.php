@@ -13,8 +13,8 @@ class MailPreviewTest extends TestCase
         $response->assertOk();
         $response->assertSee('Nộp abstract thành công');
         $response->assertSee('Đăng ký thành công');
-        $response->assertSee('Xác nhận nộp abstract SIRHCM 2026');
-        $response->assertSee('Xác nhận đăng ký & hướng dẫn chuyển khoản SIRHCM 2026');
+        $response->assertSee('Xác nhận nộp abstract VSIR 2027');
+        $response->assertSee('Xác nhận đăng ký & hướng dẫn chuyển khoản VSIR 2027');
         $response->assertSee('Trần Thị B');
         $response->assertSee('Nguyễn Văn A');
         $response->assertSee('dh.qt2@hoabinh-group.com');

@@ -39,7 +39,7 @@ class AbstractResultMail extends Mailable
         };
 
         return $this->submission->isDomestic()
-            ? "Kết quả abstract SIRHCM 2026 – {$label} – {$this->submission->submission_code}"
-            : "SIRHCM 2026 Abstract Result – {$label} – {$this->submission->submission_code}";
+            ? "Kết quả abstract VSIR 2027 – {$label} – {$this->submission->submission_code}"
+            : "VSIR 2027 Abstract Result – {$label} – {$this->submission->submission_code}";
     }
 }

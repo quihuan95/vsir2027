@@ -71,7 +71,7 @@ class AbstractSubmission extends Model
 
     public static function generateSubmissionCode(): string
     {
-        $prefix = config('abstract.submission_code_prefix', 'SIRHCM26-A');
+        $prefix = config('abstract.submission_code_prefix', 'VSIR27-A');
         $sequence = static::withTrashed()->count() + 1;
 
         return sprintf('%s%04d', $prefix, $sequence);

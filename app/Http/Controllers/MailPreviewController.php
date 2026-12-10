@@ -57,7 +57,7 @@ class MailPreviewController extends Controller
     private function sampleSubmission(bool $international): AbstractSubmission
     {
         return new AbstractSubmission([
-            'submission_code' => $international ? 'SIRHCM26-A0002' : 'SIRHCM26-A0001',
+            'submission_code' => $international ? 'VSIR27-A0002' : 'VSIR27-A0001',
             'locale' => $international ? 'en' : 'vi',
             'presenter_scope' => $international ? 'international' : 'domestic',
             'abstract_category' => 'thermal_ablation',
@@ -74,7 +74,7 @@ class MailPreviewController extends Controller
         $feeWaived = $template === 'fee_waived';
 
         return new Registration([
-            'guest_code' => $international ? 'SIRHCM26-R0002' : 'SIRHCM26-R0001',
+            'guest_code' => $international ? 'VSIR27-R0002' : 'VSIR27-R0001',
             'title' => $international ? 'Dr.' : 'BS.',
             'fullname' => $international ? 'John Smith' : 'Nguyễn Văn A',
             'affiliation' => $international ? 'Singapore General Hospital' : 'Bệnh viện Chợ Rẫy',
@@ -107,16 +107,16 @@ class MailPreviewController extends Controller
 
         if ($registration->is_international) {
             return match ($template) {
-                'bank_transfer' => "SIRHCM 2026 Registration & Bank Transfer Instructions – {$code}",
-                'online_payment' => "SIRHCM 2026 Registration & Online Payment – {$code}",
-                default => "SIRHCM 2026 Registration Confirmation – {$code}",
+                'bank_transfer' => "VSIR 2027 Registration & Bank Transfer Instructions – {$code}",
+                'online_payment' => "VSIR 2027 Registration & Online Payment – {$code}",
+                default => "VSIR 2027 Registration Confirmation – {$code}",
             };
         }
 
         return match ($template) {
-            'bank_transfer' => "Xác nhận đăng ký & hướng dẫn chuyển khoản SIRHCM 2026 – {$code}",
-            'online_payment' => "Xác nhận đăng ký & thanh toán online SIRHCM 2026 – {$code}",
-            default => "Xác nhận đăng ký miễn phí SIRHCM 2026 – {$code}",
+            'bank_transfer' => "Xác nhận đăng ký & hướng dẫn chuyển khoản VSIR 2027 – {$code}",
+            'online_payment' => "Xác nhận đăng ký & thanh toán online VSIR 2027 – {$code}",
+            default => "Xác nhận đăng ký miễn phí VSIR 2027 – {$code}",
         };
     }
 }

@@ -30,7 +30,7 @@ class RegistrationFileService
 
     private function storeFile(UploadedFile $file, Registration $registration, string $folder): string
     {
-        $prefix = (string) config('registration.guest_code_prefix', 'SIRHCM2026');
+        $prefix = (string) config('registration.guest_code_prefix', 'VSIR2027');
         $storagePath = "{$prefix}/files/registration/{$folder}/{$registration->id}";
         $filename = $file->getClientOriginalName();
 

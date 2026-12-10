@@ -29,6 +29,6 @@
 
   <p style="margin:24px 0 0;color:#171822;">
     Trân trọng,<br>
-    <strong>Ban Tổ chức SIRHCM 2026</strong>
+    <strong>Ban Tổ chức VSIR 2027</strong>
   </p>
 @endsection

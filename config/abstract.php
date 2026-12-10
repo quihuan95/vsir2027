@@ -2,19 +2,24 @@
 
 return [
 
-    'submission_deadline' => env('ABSTRACT_SUBMISSION_DEADLINE', '2026-09-01 23:59:59'),
+    'submission_deadline' => env('ABSTRACT_SUBMISSION_DEADLINE', '2027-03-10 23:59:59'),
 
-    'acceptance_announcement' => env('ABSTRACT_ACCEPTANCE_DATE', '2026-09-15'),
+    'acceptance_announcement' => env('ABSTRACT_ACCEPTANCE_DATE', '2027-03-15'),
 
-    'submission_code_prefix' => env('ABSTRACT_CODE_PREFIX', 'SIRHCM26-A'),
+    'submission_code_prefix' => env('ABSTRACT_CODE_PREFIX', 'VSIR27-A'),
 
     'event' => [
-        'name_vi' => 'Hội nghị khoa học Điện Quang Can Thiệp Hồ Chí Minh lần thứ 2 (SIRHCM2026)',
-        'name_en' => 'The Society of Interventional Radiology Annual Scientific Meeting 2nd (SIRHCM2026)',
-        'email' => 'sirhcm2024@gmail.com',
+        'name_vi' => 'Hội nghị Khoa học Điện quang Can thiệp Việt Nam lần thứ 14 (VSIR2027)',
+        'name_en' => '14th Congress of Vietnamese Society of Interventional Radiology (VSIR2027)',
+        'email' => 'info@vsir.vn',
     ],
 
     'categories' => [
+        'IR: Interventional Radiology' => 'IR: Interventional Radiology',
+        'IO: Interventional Oncology' => 'IO: Interventional Oncology',
+        'INR: Interventional Neuroradiology' => 'INR: Interventional Neuroradiology',
+        'Others' => 'Others',
+
         'management_ir' => 'NON-VASCULAR INTERVENTION',
         'chemoembolization_tace' => 'HCC',
         'embolotherapy' => 'EMBOLIZATION',

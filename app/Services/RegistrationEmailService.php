@@ -146,28 +146,28 @@ class RegistrationEmailService
 
         if ($registration->is_international) {
             return match ($templateKey) {
-                'payment_success' => "SIRHCM 2026 Payment Successful – {$code}",
-                'payment_failed' => "SIRHCM 2026 Payment Failed – {$code}",
-                'bank_transfer' => "SIRHCM 2026 Registration & Bank Transfer Instructions – {$code}",
-                'online_payment' => "SIRHCM 2026 Registration & Online Payment – {$code}",
-                default => "SIRHCM 2026 Registration Confirmation – {$code}",
+                'payment_success' => "VSIR 2027 Payment Successful – {$code}",
+                'payment_failed' => "VSIR 2027 Payment Failed – {$code}",
+                'bank_transfer' => "VSIR 2027 Registration & Bank Transfer Instructions – {$code}",
+                'online_payment' => "VSIR 2027 Registration & Online Payment – {$code}",
+                default => "VSIR 2027 Registration Confirmation – {$code}",
             };
         }
 
         return match ($templateKey) {
-            'payment_success' => "Thanh toán thành công SIRHCM 2026 – {$code}",
-            'payment_failed' => "Thanh toán thất bại SIRHCM 2026 – {$code}",
-            'bank_transfer' => "Xác nhận đăng ký & hướng dẫn chuyển khoản SIRHCM 2026 – {$code}",
-            'online_payment' => "Xác nhận đăng ký & thanh toán online SIRHCM 2026 – {$code}",
-            default => "Xác nhận đăng ký miễn phí SIRHCM 2026 – {$code}",
+            'payment_success' => "Thanh toán thành công VSIR 2027 – {$code}",
+            'payment_failed' => "Thanh toán thất bại VSIR 2027 – {$code}",
+            'bank_transfer' => "Xác nhận đăng ký & hướng dẫn chuyển khoản VSIR 2027 – {$code}",
+            'online_payment' => "Xác nhận đăng ký & thanh toán online VSIR 2027 – {$code}",
+            default => "Xác nhận đăng ký miễn phí VSIR 2027 – {$code}",
         };
     }
 
     private function abstractReceivedSubject(AbstractSubmission $submission): string
     {
         return $submission->isDomestic()
-            ? "Xác nhận nộp abstract SIRHCM 2026 – {$submission->submission_code}"
-            : "SIRHCM 2026 Abstract Submission Received – {$submission->submission_code}";
+            ? "Xác nhận nộp abstract VSIR 2027 – {$submission->submission_code}"
+            : "VSIR 2027 Abstract Submission Received – {$submission->submission_code}";
     }
 
     private function abstractResultSubject(AbstractSubmission $submission, string $result): string
@@ -179,7 +179,7 @@ class RegistrationEmailService
         };
 
         return $submission->isDomestic()
-            ? "Kết quả abstract SIRHCM 2026 – {$label} – {$submission->submission_code}"
-            : "SIRHCM 2026 Abstract Result – {$label} – {$submission->submission_code}";
+            ? "Kết quả abstract VSIR 2027 – {$label} – {$submission->submission_code}"
+            : "VSIR 2027 Abstract Result – {$label} – {$submission->submission_code}";
     }
 }

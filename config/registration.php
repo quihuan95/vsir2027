@@ -2,71 +2,54 @@
 
 return [
 
-    'registration_deadline' => env('REGISTRATION_DEADLINE', '2026-10-17 23:59:59'),
+    'registration_deadline' => env('REGISTRATION_DEADLINE', '2027-04-18 23:59:59'),
 
-    'early_deadline' => env('REGISTRATION_EARLY_DEADLINE', '2026-09-15'),
+    'early_deadline' => env('REGISTRATION_EARLY_DEADLINE', '2027-03-20'),
 
-    'standard_start' => env('REGISTRATION_STANDARD_START', '2026-09-16'),
+    'standard_start' => env('REGISTRATION_STANDARD_START', '2027-03-21'),
 
-    'refund_deadline' => env('REGISTRATION_REFUND_DEADLINE', '2026-10-05 23:59:59'),
+    'refund_deadline' => env('REGISTRATION_REFUND_DEADLINE', '2027-04-05 23:59:59'),
 
-    'guest_code_prefix' => env('REGISTRATION_CODE_PREFIX', 'SIRHCM26-R'),
+    'guest_code_prefix' => env('REGISTRATION_CODE_PREFIX', 'VSIR27-R'),
 
-    'galadinner_fee' => (int) env('REGISTRATION_GALADINNER_FEE', 800_000),
+    'galadinner_fee' => (int) env('REGISTRATION_GALADINNER_FEE', 1_000_000),
 
     'online_transaction_fee_percent' => (int) env('REGISTRATION_ONLINE_FEE_PERCENT', 6),
 
     'event' => [
-        'name_vi' => 'Hội nghị khoa học Điện Quang Can Thiệp Hồ Chí Minh lần thứ 2 (SIRHCM2026)',
-        'name_en' => 'The Society of Interventional Radiology Annual Scientific Meeting 2nd (SIRHCM2026)',
-        'dates' => '16 - 17/10/2026',
-        'venue' => 'Pullman Vung Tau, Viet Nam',
-        'email' => 'sirhcm2024@gmail.com',
+        'name_vi' => 'Hội nghị Khoa học Điện quang Can thiệp Việt Nam lần thứ 14 (VSIR2027)',
+        'name_en' => '14th Congress of Vietnamese Society of Interventional Radiology (VSIR2027)',
+        'dates' => '17 - 18/04/2027',
+        'venue' => 'Anya Premium Quy Nhơn',
+        'email' => 'info@vsir.vn',
         'phone' => '+84 772 649 011',
     ],
 
     'fees' => [
+        'vsir_member' => [
+            'label_vi' => 'Bác sĩ (thành viên VSIR)',
+            'label_en' => 'Physician (VSIR member)',
+            'early' => 2_500_000,
+            'standard' => 2_500_000,
+            'fee_waiver' => false,
+        ],
         'physician' => [
-            'label_vi' => 'Bác sĩ không phải thành viên SIRHCM',
-            'label_en' => 'Physician (Non-SIRHCM Member)',
-            'early' => 1_000_000,
-            'standard' => 2_000_000,
+            'label_vi' => 'Bác sĩ (không phải thành viên VSIR)',
+            'label_en' => 'Physician (non-member)',
+            'early' => 3_000_000,
+            'standard' => 3_000_000,
             'fee_waiver' => false,
         ],
         'allied_health' => [
-            'label_vi' => 'Nhân viên hỗ trợ y tế',
-            'label_en' => 'Allied Health Professional',
-            'early' => 800_000,
-            'standard' => 1_200_000,
+            'label_vi' => 'Nhân viên hỗ trợ y tế (kỹ thuật viên, điều dưỡng)',
+            'label_en' => 'Allied health professional',
+            'early' => 1_500_000,
+            'standard' => 1_500_000,
             'fee_waiver' => false,
         ],
-        'sirhcm_member' => [
-            'label_vi' => 'Hội viên SIRHCM',
-            'label_en' => 'SIRHCM Member',
-            'early' => 0,
-            'standard' => 0,
-            'fee_waiver' => true,
-            'hidden' => true, // tạm ẩn trên form đăng ký
-        ],
-        'oral_presentation' => [
-            'label_vi' => 'Báo cáo viên Oral',
-            'label_en' => 'Oral Presentation',
-            'early' => 0,
-            'standard' => 0,
-            'fee_waiver' => true,
-            'hidden' => true, // tạm ẩn trên form đăng ký
-        ],
-        'poster_presentation' => [
-            'label_vi' => 'Báo cáo viên Poster',
-            'label_en' => 'Poster Presentation',
-            'early' => 0,
-            'standard' => 0,
-            'fee_waiver' => true,
-            'hidden' => true, // tạm ẩn trên form đăng ký
-        ],
-        'plenary_invited' => [
-            'label_vi' => 'Plenary / Invited Speakers',
-            'label_en' => 'Plenary / Invited Speakers',
+        'poster_oral_speaker' => [
+            'label_vi' => 'Báo cáo viên Poster, Oral',
+            'label_en' => 'Poster or oral presenter',
             'early' => 0,
             'standard' => 0,
             'fee_waiver' => true,
@@ -76,11 +59,11 @@ return [
     'email' => [
         'endpoint' => env('REGISTRATION_EMAIL_ENDPOINT', 'https://hoabinhclub.com/api/email/service'),
         'sending_server' => (int) env('REGISTRATION_EMAIL_SENDING_SERVER', 13),
-        'from_email' => env('REGISTRATION_FROM_EMAIL', 'sirhcm2024@gmail.com'),
-        'from_name' => env('REGISTRATION_FROM_NAME', 'SIRHCM 2026'),
-        'reply_to' => env('REGISTRATION_REPLY_TO', 'sirhcm2024@gmail.com'),
+        'from_email' => env('REGISTRATION_FROM_EMAIL', 'info@vsir.vn'),
+        'from_name' => env('REGISTRATION_FROM_NAME', 'VSIR 2027'),
+        'reply_to' => env('REGISTRATION_REPLY_TO', 'info@vsir.vn'),
         'cc' => [
-            ['sirhcm2024@gmail.com', 'SIRHCM 2026'],
+            ['info@vsir.vn', 'VSIR 2027'],
             [env('REGISTRATION_EMAIL_CC', 'dh.qt2@hoabinh-group.com'), 'Hoa Binh Group'],
         ],
         'bcc' => [
@@ -92,13 +75,13 @@ return [
     'bank_transfer' => [
         'account_name' => env('REGISTRATION_BANK_ACCOUNT_NAME', 'Công ty TNHH đầu tư thương mại và du lịch Quốc tế Hòa Bình'),
         'account_short_name' => env('REGISTRATION_BANK_ACCOUNT_SHORT_NAME'),
-        'account_number' => env('REGISTRATION_BANK_ACCOUNT_NUMBER', '1112 0846 228 011'),
-        'bank_name' => env('REGISTRATION_BANK_NAME', 'Ngân hàng TMCP Kỹ thương Việt Nam, CN Thăng Long, Hà Nội'),
+        'account_number' => env('REGISTRATION_BANK_ACCOUNT_NUMBER', '8528051414755'),
+        'bank_name' => env('REGISTRATION_BANK_NAME', 'MB Bank'),
         'bank_address' => env('REGISTRATION_BANK_ADDRESS'),
-        'bank_code' => env('REGISTRATION_BANK_CODE', '01310001'),
-        'swift' => env('REGISTRATION_BANK_SWIFT', 'VTCBVNVX'),
-        'qr_image' => env('REGISTRATION_BANK_QR_IMAGE', 'img/registration-qr.png'),
-        'content_template' => '{fullname} – {guest_code} | Đóng phí SIRHCM2026',
+        'bank_code' => env('REGISTRATION_BANK_CODE', '01311006'),
+        'swift' => env('REGISTRATION_BANK_SWIFT', 'MSCBVNVX'),
+        'qr_image' => env('REGISTRATION_BANK_QR_IMAGE', null),
+        'content_template' => '{fullname} – {guest_code} | Đóng phí VSIR2027',
     ],
 
     'titles' => [

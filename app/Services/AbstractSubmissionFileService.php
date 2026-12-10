@@ -38,7 +38,7 @@ class AbstractSubmissionFileService
 
     private function storeFile(UploadedFile $file, AbstractSubmission $submission, string $folder): string
     {
-        $prefix = config('abstract.submission_code_prefix', 'SIRHCM26-A');
+        $prefix = config('abstract.submission_code_prefix', 'VSIR27-A');
         $storagePath = "{$prefix}/files/abstract/{$folder}/{$submission->id}";
         $filename = $file->getClientOriginalName();
 

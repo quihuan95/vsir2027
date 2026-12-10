@@ -24,7 +24,7 @@ return [
             'label_en' => 'VSIR 2027',
             'children' => [
                 ['route' => 'about.organizing-committee', 'label_vi' => 'Ban tổ chức', 'label_en' => 'Organizing Committee'],
-                ['route' => 'about.venue', 'label_vi' => 'Địa điểm tổ chức', 'label_en' => 'Venue'],
+                ['route' => 'about.quy-nhon', 'label_vi' => 'Về Quy Nhơn', 'label_en' => 'About Quy Nhon'],
             ],
             'active' => ['about', 'about.*'],
         ],
@@ -37,31 +37,29 @@ return [
         [
             'route' => 'faculty',
             'label_vi' => 'CHỦ TOẠ - BÁO CÁO VIÊN',
-            'label_en' => 'FACULTY',
+            'label_en' => 'Chairs & Speakers',
             'active' => ['faculty', 'faculty.*'],
         ],
+        ['route' => 'abstract', 'label_vi' => 'Báo cáo tóm tắt', 'label_en' => 'Abstract Submission', 'active' => ['abstract', 'registration.abstract-submission*']],
+        ['route' => 'registration', 'label_vi' => 'Đăng ký', 'label_en' => 'Registration', 'active' => ['registration', 'registration.delegate-registration', 'registration.international-registration', 'registration.closed']],
         [
-            'route' => 'registration',
-            'label_vi' => 'ĐĂNG KÝ',
-            'label_en' => 'REGISTRATION',
-            'active' => ['registration', 'registration.*'],
+            'label_vi' => 'Nhà tài trợ', 'label_en' => 'Sponsors',
+            'children' => [
+                ['route' => 'sponsor.invitation', 'label_vi' => 'Thư mời tài trợ', 'label_en' => 'Sponsorship Invitation'],
+                ['route' => 'sponsor', 'label_vi' => 'Nhà tài trợ', 'label_en' => 'Sponsors'],
+            ],
+            'active' => ['sponsor', 'sponsor.*'],
         ],
         [
-            'label_vi' => 'HỖ TRỢ HẬU CẦN',
-            'label_en' => 'TRAVEL SUPPORT',
+            'label_vi' => 'Hậu cần', 'label_en' => 'Travel Support',
             'children' => [
-                ['route' => 'travel-support.vietnam-visa', 'label_vi' => 'Thị thực nhập cảnh', 'label_en' => 'Vietnam Visa'],
-                ['route' => 'travel-support.transportation', 'label_vi' => 'Di chuyển', 'label_en' => 'Transportation'],
                 ['route' => 'travel-support.accommodation', 'label_vi' => 'Lưu trú', 'label_en' => 'Accommodation'],
+                ['route' => 'travel-support.transportation', 'label_vi' => 'Di chuyển', 'label_en' => 'Transportation'],
+                ['route' => 'travel-support.vietnam-visa', 'label_vi' => 'Visa', 'label_en' => 'Vietnam Visa'],
             ],
             'active' => ['travel-support', 'travel-support.*'],
         ],
-        [
-            'route' => 'sponsor',
-            'label_vi' => 'NHÀ TÀI TRỢ',
-            'label_en' => 'SPONSOR',
-            'active' => ['sponsor', 'sponsor.*'],
-        ],
+        ['route' => 'galleries', 'label_vi' => 'Thư viện ảnh', 'label_en' => 'Galleries'],
     ],
 
     /*

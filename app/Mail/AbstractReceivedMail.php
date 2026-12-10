@@ -20,8 +20,8 @@ class AbstractReceivedMail extends Mailable
     public function envelope(): Envelope
     {
         $subject = $this->submission->isDomestic()
-            ? "Xác nhận nộp abstract SIRHCM 2026 – {$this->submission->submission_code}"
-            : "SIRHCM 2026 Abstract Submission Received – {$this->submission->submission_code}";
+            ? "Xác nhận nộp abstract VSIR 2027 – {$this->submission->submission_code}"
+            : "VSIR 2027 Abstract Submission Received – {$this->submission->submission_code}";
 
         return $this->conferenceEnvelope($subject);
     }

@@ -21,7 +21,7 @@ class RegistrationExcelExportService
     public function download(Builder $query, array $columnMap): StreamedResponse
     {
         $query = RegistrationExporter::modifyQuery($query);
-        $fileName = 'dang-ky-sirhcm2026-'.now()->format('Y-m-d-His').'.xlsx';
+        $fileName = 'dang-ky-vsir2027-'.now()->format('Y-m-d-His').'.xlsx';
         $columnKeys = array_keys($columnMap);
 
         $export = new Export([

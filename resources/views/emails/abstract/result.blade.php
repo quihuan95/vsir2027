@@ -9,7 +9,7 @@
   @if ($submission->isDomestic())
     <p style="margin:0 0 16px;">Kính gửi <strong>{{ $submission->title }} {{ $submission->fullname }}</strong>,</p>
     @if ($isAccepted)
-      <p style="margin:0 0 20px;">Ban Tổ chức <strong style="color:#16a34a;">chấp nhận</strong> abstract của Quý Đại biểu cho <strong>SIRHCM 2026</strong>.</p>
+      <p style="margin:0 0 20px;">Ban Tổ chức <strong style="color:#16a34a;">chấp nhận</strong> abstract của Quý Đại biểu cho <strong>VSIR 2027</strong>.</p>
     @elseif ($isRejected)
       <p style="margin:0 0 20px;">Ban Tổ chức rất tiếc phải thông báo abstract của Quý Đại biểu <strong style="color:#dc2626;">không được chấp nhận</strong>.</p>
     @else
@@ -18,11 +18,11 @@
   @else
     <p style="margin:0 0 16px;">Dear <strong>{{ $submission->title }} {{ $submission->fullname }}</strong>,</p>
     @if ($isAccepted)
-      <p style="margin:0 0 20px;">We are pleased to inform you that your abstract for <strong>SIRHCM 2026</strong> has been <strong style="color:#16a34a;">accepted</strong>.</p>
+      <p style="margin:0 0 20px;">We are pleased to inform you that your abstract for <strong>VSIR 2027</strong> has been <strong style="color:#16a34a;">accepted</strong>.</p>
     @elseif ($isRejected)
-      <p style="margin:0 0 20px;">We regret to inform you that your abstract for <strong>SIRHCM 2026</strong> was <strong style="color:#dc2626;">not accepted</strong>.</p>
+      <p style="margin:0 0 20px;">We regret to inform you that your abstract for <strong>VSIR 2027</strong> was <strong style="color:#dc2626;">not accepted</strong>.</p>
     @else
-      <p style="margin:0 0 20px;">We request <strong>revision</strong> of your abstract submission for <strong>SIRHCM 2026</strong>.</p>
+      <p style="margin:0 0 20px;">We request <strong>revision</strong> of your abstract submission for <strong>VSIR 2027</strong>.</p>
     @endif
   @endif
 
@@ -38,10 +38,10 @@
     </tr>
   </table>
 
-  <p style="margin:16px 0 0;">{{ $submission->isDomestic() ? 'Liên hệ' : 'Contact' }}: <a href="mailto:sirhcm2024@gmail.com">sirhcm2024@gmail.com</a></p>
+  <p style="margin:16px 0 0;">{{ $submission->isDomestic() ? 'Liên hệ' : 'Contact' }}: <a href="mailto:info@vsir.vn">info@vsir.vn</a></p>
 
   <p style="margin:24px 0 0;">
     {{ $submission->isDomestic() ? 'Trân trọng' : 'Best regards' }},<br>
-    <strong>SIRHCM 2026 Secretariat</strong>
+    <strong>VSIR 2027 Secretariat</strong>
   </p>
 @endsection

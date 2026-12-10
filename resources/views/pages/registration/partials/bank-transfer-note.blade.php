@@ -14,7 +14,7 @@
   @if (! empty($bank['bank_code']))
     <p>{{ $isInternational ? 'Bank code' : 'Mã ngân hàng' }}: {{ $bank['bank_code'] }}</p>
   @endif
-  <p>{{ $isInternational ? 'Transfer content' : 'Nội dung chuyển khoản' }}: <em>{Full name} – {Registration ID} | SIRHCM2026</em></p>
+  <p>{{ $isInternational ? 'Transfer content' : 'Nội dung chuyển khoản' }}: <em>{Full name} – {Registration ID} | VSIR2027</em></p>
 
-  <b>{{ $isInternational ? 'Please send the screenshot of the bank transfer receipt to the email: sirhcm2024@gmail.com' : 'Quý đại biểu vui lòng gửi ảnh chụp sao kê đến email: sirhcm2024@gmail.com' }}</b>
+  <b>{{ $isInternational ? 'Please send the screenshot of the bank transfer receipt to the email: info@vsir.vn' : 'Quý đại biểu vui lòng gửi ảnh chụp sao kê đến email: info@vsir.vn' }}</b>
 </div>

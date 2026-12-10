@@ -21,7 +21,7 @@ class RegistrationSubmitTest extends TestCase
         $response = $this->get(route('registration.delegate-registration'));
 
         $response->assertOk();
-        $response->assertSee('Đang cập nhật');
+        $response->assertSee('Thông tin chung');
     }
 
     public function test_international_registration_form_loads(): void
@@ -29,7 +29,7 @@ class RegistrationSubmitTest extends TestCase
         $response = $this->get(route('registration.international-registration'));
 
         $response->assertOk();
-        $response->assertSee('Đang cập nhật');
+        $response->assertSee('Registration Notice');
     }
 
     public function test_bank_transfer_registration_creates_record_and_sends_email(): void
@@ -56,13 +56,13 @@ class RegistrationSubmitTest extends TestCase
         ]);
 
         $response->assertOk();
-        $response->assertSee('SIRHCM26-R0001');
+        $response->assertSee('VSIR27-R0001');
 
         $this->assertDatabaseHas('registrations', [
             'email' => 'test@example.com',
-            'guest_code' => 'SIRHCM26-R0001',
+            'guest_code' => 'VSIR27-R0001',
             'payment_method' => PaymentMethod::BankTransfer->value,
-            'base_fee' => 1000000,
+            'base_fee' => 3000000,
         ]);
 
         Mail::assertSent(RegistrationTemplateMail::class, function (RegistrationTemplateMail $mail): bool {
@@ -103,7 +103,7 @@ class RegistrationSubmitTest extends TestCase
         $response->assertOk();
         $this->assertDatabaseHas('registrations', [
             'email' => 'fail@example.com',
-            'guest_code' => 'SIRHCM26-R0001',
+            'guest_code' => 'VSIR27-R0001',
         ]);
     }
 
@@ -123,12 +123,12 @@ class RegistrationSubmitTest extends TestCase
             'phone' => '0901234567',
             'email' => 'waiver@example.com',
             'degree_file' => UploadedFile::fake()->create('degree.pdf', 100, 'application/pdf'),
-            'conference_checklist_item' => 'plenary_invited',
+            'conference_checklist_item' => 'poster_oral_speaker',
             'country' => 'VN',
         ]);
 
         $response->assertOk();
-        $response->assertSee('SIRHCM26-R0001');
+        $response->assertSee('VSIR27-R0001');
 
         $this->assertDatabaseHas('registrations', [
             'email' => 'waiver@example.com',

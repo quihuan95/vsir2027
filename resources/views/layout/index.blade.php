@@ -10,8 +10,7 @@
   <title>VSIR 2027 - @yield('title', 'HOME')</title>
 
   <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,500,600,700,800,900&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
 
   <!-- Css Styles -->
   <link rel="stylesheet" href="{{ Storage::url('css/bootstrap.min.css')}}" type="text/css">

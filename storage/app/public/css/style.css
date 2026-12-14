@@ -36,10 +36,18 @@
     display: none !important;
 }
 
+:root {
+    --site-font: "Lora", Georgia, serif;
+}
+
+html:lang(en) {
+    --site-font: "Caladea", "Lora", Georgia, serif;
+}
+
 html,
 body {
     height: 100%;
-    font-family: "Work Sans", sans-serif;
+    font-family: var(--site-font);
     -webkit-font-smoothing: antialiased;
     font-smoothing: antialiased;
 }
@@ -53,7 +61,7 @@ h6 {
     margin: 0;
     color: #111111;
     font-weight: 400;
-    font-family: "Work Sans", sans-serif;
+    font-family: inherit;
 }
 
 h1 {
@@ -82,7 +90,7 @@ h6 {
 
 p {
     font-size: 16px;
-    font-family: "Work Sans", sans-serif;
+    font-family: inherit;
     color: #6a6b7c;
     font-weight: 400;
     line-height: 28px;
@@ -117,7 +125,7 @@ ol {
     width: fit-content;
     border-radius: 6px;
     display: flex;
-    gap: 0;
+    gap: 8px;
     padding: 3px;
     border: 1px solid #e5e5e5;
     transform: skew(-5deg);
@@ -1078,7 +1086,7 @@ ol {
 .price-item .pi-price h2 {
     font-size: 60px;
     color: #ffffff;
-    font-family: "Poppins", sans-serif;
+    font-family: inherit;
     font-weight: 600;
     display: inline-block;
     position: relative;

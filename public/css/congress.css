@@ -9,7 +9,7 @@
   --congress-gutter: clamp(14px, 2vw, 24px);
 }
 
-body { font-family: "Work Sans", Arial, sans-serif; color: var(--congress-ink); }
+body { color: var(--congress-ink); }
 .header-section { border-bottom: 1px solid var(--congress-line); }
 .header-section .nav-menu .mainmenu ul li a { color: var(--congress-ink); }
 .header-section .nav-menu .mainmenu ul li a::after { background: var(--congress-blue); }

@@ -230,7 +230,7 @@
   padding: 10px 28px;
   border: none;
   cursor: pointer;
-  font-family: "Poppins", "Work Sans", sans-serif;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.35;

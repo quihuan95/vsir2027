@@ -35,7 +35,7 @@
 
 			<div class="form-group">
 				<label>Chức Danh <sup>*</sup></label>
-				<div class="radio-group">
+				<div class="radio-group title-radio-group">
 					<label class="radio-inline">
 						<input type="radio" name="title" value="GS.TS." required> GS.TS.
 					</label>
@@ -54,10 +54,12 @@
 					<label class="radio-inline">
 						<input type="radio" name="title" value="BS."> BS.
 					</label>
-					<label class="radio-inline">
-						<input type="radio" name="title" value="other" id="title_other"> Khác. Vui lòng điền thông tin:
-						<input type="text" name="titleOther" id="titleOther" class="other-input" disabled>
-					</label>
+					<div class="title-other-option">
+						<label class="radio-inline" for="title_other">
+							<input type="radio" name="title" value="other" id="title_other"> Khác. Vui lòng điền thông tin:
+						</label>
+						<input type="text" name="titleOther" id="titleOther" class="other-input" aria-label="Chức danh khác" disabled>
+					</div>
 				</div>
 			</div>
 
@@ -113,8 +115,11 @@
 			<div class="form-group">
 				<label for="degree_file">Bằng cấp <sup>*</sup> (Phục vụ việc cấp CME)</label>
 
-				<input type="file" id="degree_file" name="degree_file" accept=".pdf,.jpg,.jpeg,.png" required>
-				<span id="degree_file_name"></span>
+				<div class="degree-file-picker">
+					<input type="file" id="degree_file" name="degree_file" accept=".pdf,.jpg,.jpeg,.png" required>
+					<label for="degree_file" class="degree-file-button">Chọn tệp</label>
+					<span id="degree_file_name" aria-live="polite">Chưa chọn tệp</span>
+				</div>
 			</div>
 		</div>
 
@@ -128,10 +133,12 @@
 				<label class="radio-inline">
 					<input type="radio" name="dietary" value="Ăn chay"> Ăn chay
 				</label>
-				<label class="radio-inline">
-					<input type="radio" name="dietary" value="other" id="dietary_other"> Khác. Vui lòng điền thông tin:
-					<input type="text" name="dietaryOther" id="dietaryOther" class="other-input" disabled>
-				</label>
+				<div class="title-other-option">
+					<label class="radio-inline" for="dietary_other">
+						<input type="radio" name="dietary" value="other" id="dietary_other"> Khác. Vui lòng điền thông tin:
+					</label>
+					<input type="text" name="dietaryOther" id="dietaryOther" class="other-input" aria-label="Chế độ ăn khác" disabled>
+				</div>
 			</div>
 		</div>
 		<!-- Phí đăng ký từ ngày 21/3/2027 -->
@@ -178,8 +185,9 @@
 			<div class="form-group">
 				<label class="radio-inline">
 					<input type="radio" name="payment_method" value="onepay" required>
-					Thanh toán online (thanh toán bằng thẻ Visa, MasterCard, JCB, American Express)<br/>
-					<small>({{ config('registration.online_transaction_fee_percent') }}% phí giao dịch)</small>
+					<span>Thanh toán online (thanh toán bằng thẻ Visa, MasterCard, JCB, American Express)
+						<small class="payment-fee-note">({{ config('registration.online_transaction_fee_percent') }}% phí giao dịch)</small>
+					</span>
 				</label>
 			</div>
 			<div class="form-group">
@@ -218,7 +226,7 @@ if (form) {
       input.disabled = form.elements[field].value !== 'other';
       input.required = !input.disabled;
     }
-    document.getElementById('degree_file_name').textContent = form.elements.degree_file.files[0]?.name || '';
+    document.getElementById('degree_file_name').textContent = form.elements.degree_file.files[0]?.name || 'Chưa chọn tệp';
     let subtotal = 0;
     for (const item of form.querySelectorAll('[data-fee-amount]:checked')) subtotal += Number(item.dataset.feeAmount);
     for (const method of form.querySelectorAll('[name="payment_method"]')) {

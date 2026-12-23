@@ -56,7 +56,7 @@ Route::get('/blog/{slug}', function () {
     return view('pages.updating', ['pageTitle' => 'Tin tức & sự kiện / News & Events']);
 })->name('blog.show');
 
-Route::view('/contact', 'pages.updating', ['pageTitle' => 'Liên hệ / Contact'])->name('contact');
+Route::view('/contact', 'pages.contact.index')->name('contact');
 Route::post('/contact-lead', [ContactLeadController::class, 'store'])->name('contact-lead.store');
 
 Route::get('/dev/mail-preview', MailPreviewController::class)->name('dev.mail-preview');

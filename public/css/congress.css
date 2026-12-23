@@ -90,17 +90,27 @@ body { color: var(--congress-ink); }
 .page-content .other-input { width: min(100%, 250px); }
 .page-content input:disabled { background: var(--congress-paper); }
 .page-content input[type="file"] { display: block; max-width: 100%; margin-top: 6px; }
+.page-content .degree-file-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.page-content .degree-file-picker input[type="file"] { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; opacity: 0; }
+.page-content .degree-file-button { display: inline-block; padding: 10px 16px; background: var(--congress-blue); color: white; border-radius: 6px; cursor: pointer; }
+.page-content .degree-file-button:hover { background: var(--congress-ink); }
+.page-content .degree-file-picker input[type="file"]:focus-visible + .degree-file-button { outline: 3px solid #368ab8; outline-offset: 3px; }
 .page-content .radio-group, .page-content .date-group, .page-content .radio-list, .page-content .checkbox-list { display: flex; gap: 10px 18px; flex-wrap: wrap; }
 .page-content .date-group select { flex: 1 1 64px; }
 .page-content .radio-inline, .page-content .checkbox-inline, .page-content .category-item {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; min-height: 32px;
 }
+.page-content .title-other-option { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.page-content .title-other-option .radio-inline { flex-wrap: nowrap; white-space: nowrap; }
+.page-content .title-other-option .other-input { width: 250px; margin: 0; }
+.page-content .payment-fee-note { display: block; padding-left: 16px; font-style: italic; }
 .page-content .category-item label { margin: 0; }
 .page-content :is(input[type="radio"],input[type="checkbox"]) { accent-color: var(--congress-blue); width: 17px; height: 17px; flex-shrink: 0; }
 .fee-table { width: 100%; margin-block: 16px; border-collapse: collapse; }
 .fee-table :is(td,th) { padding: clamp(6px, 1.4vw, 14px); border-bottom: 1px solid var(--congress-line); vertical-align: middle; }
 .fee-table th { background: #e8f1f6; color: var(--congress-ink); }
 .fee-table td:last-child { text-align: center; }
+.fee-table th:last-child { text-align: center; }
 .note-box, .deadline-note { padding: 16px 20px; background: #eff6f9; border-left: 3px solid var(--congress-blue); margin-block: 16px; }
 .abstract-guide ol { padding-left: 24px; list-style: decimal; }
 .abstract-guide li + li { margin-top: 8px; }
@@ -110,6 +120,7 @@ body { color: var(--congress-ink); }
   border: 0; font: inherit; font-weight: 650; text-transform: none; letter-spacing: normal; cursor: pointer;
 }
 .page-content :is(.submit-button,.congress-button,#registration_button,.result-action-btn):hover { background: var(--congress-ink); color: white; }
+.page-content #payment-registration > .submit-button { margin-top: 24px; }
 :where(.page-content,.page-heading,.header-section,.footer-section) :focus-visible { outline: 3px solid #368ab8; outline-offset: 3px; }
 .congress-home .welcome-letter-section { background: #f7f7f4; }
 .congress-home .wl-profile { background: transparent; }

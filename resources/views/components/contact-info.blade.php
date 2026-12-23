@@ -6,40 +6,40 @@
   <div {{ $attributes->class(['contact-info', 'contact-info--banner']) }}>
     <div x-show="lang === 'vi'" x-cloak>
       <p class="contact-info-intro">Vui lòng liên hệ với chúng tôi theo thông tin:</p>
-      <p class="contact-info-name">Mr. Lê Quang Nhật Tú</p>
+      <p class="contact-info-name">Ms. Quỳnh Anh (Alex Le)</p>
       <div class="contact-info-rows">
-        <a href="tel:+84772649011" class="contact-info-row">
+        <a href="tel:+84819697889" class="contact-info-row">
           <span class="contact-info-icon"><i class="fa fa-phone"></i></span>
           <span class="contact-info-row-text">
             <small>Số điện thoại</small>
-            +84 772 649 011
+            +84 819 697 889
           </span>
         </a>
-        <a href="mailto:sirhcm2024@gmail.com" class="contact-info-row">
+        <a href="mailto:info@vsir.vn" class="contact-info-row">
           <span class="contact-info-icon"><i class="fa fa-envelope"></i></span>
           <span class="contact-info-row-text">
             <small>Email</small>
-            sirhcm2024@gmail.com
+            info@vsir.vn
           </span>
         </a>
       </div>
     </div>
     <div x-show="lang === 'en'" x-cloak>
       <p class="contact-info-intro">For any feedback, please send it to:</p>
-      <p class="contact-info-name">Mr. Andy Le</p>
+      <p class="contact-info-name">Ms. Quỳnh Anh (Alex Le)</p>
       <div class="contact-info-rows">
-        <a href="https://wa.me/84772649011" target="_blank" rel="noopener noreferrer" class="contact-info-row">
-          <span class="contact-info-icon"><i class="fa fa-whatsapp"></i></span>
+        <a href="tel:+84819697889" class="contact-info-row">
+          <span class="contact-info-icon"><i class="fa fa-phone"></i></span>
           <span class="contact-info-row-text">
-            <small>Whatsapp</small>
-            +84 772 649 011
+            <small>Phone</small>
+            +84 819 697 889
           </span>
         </a>
-        <a href="mailto:sirhcm2024@gmail.com" class="contact-info-row">
+        <a href="mailto:info@vsir.vn" class="contact-info-row">
           <span class="contact-info-icon"><i class="fa fa-envelope"></i></span>
           <span class="contact-info-row-text">
             <small>Email</small>
-            sirhcm2024@gmail.com
+            info@vsir.vn
           </span>
         </a>
       </div>
@@ -49,29 +49,29 @@
   <div {{ $attributes->class(['contact-info']) }}>
     <div x-show="lang === 'vi'" x-cloak>
       <p class="contact-info-intro">Vui lòng liên hệ với chúng tôi theo thông tin:</p>
-      <p class="contact-info-name">Mr. Lê Quang Nhật Tú</p>
+      <p class="contact-info-name">Ms. Quỳnh Anh (Alex Le)</p>
       <ul class="contact-info-list">
         <li>
           <span>Số điện thoại:</span>
-          <a href="tel:+84772649011">+84 772 649 011</a>
+          <a href="tel:+84819697889">+84 819 697 889</a>
         </li>
         <li>
           <span>Email:</span>
-          <a href="mailto:sirhcm2024@gmail.com">sirhcm2024@gmail.com</a>
+          <a href="mailto:info@vsir.vn">info@vsir.vn</a>
         </li>
       </ul>
     </div>
     <div x-show="lang === 'en'" x-cloak>
       <p class="contact-info-intro">For any feedback, please send it to:</p>
-      <p class="contact-info-name">Mr. Andy Le</p>
+      <p class="contact-info-name">Ms. Quỳnh Anh (Alex Le)</p>
       <ul class="contact-info-list">
         <li>
-          <span>Whatsapp:</span>
-          <a href="https://wa.me/84772649011" target="_blank" rel="noopener noreferrer">+84 772 649 011</a>
+          <span>Phone:</span>
+          <a href="tel:+84819697889">+84 819 697 889</a>
         </li>
         <li>
           <span>Email:</span>
-          <a href="mailto:sirhcm2024@gmail.com">sirhcm2024@gmail.com</a>
+          <a href="mailto:info@vsir.vn">info@vsir.vn</a>
         </li>
       </ul>
     </div>

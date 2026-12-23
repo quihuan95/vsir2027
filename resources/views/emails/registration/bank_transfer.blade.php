@@ -21,7 +21,7 @@
           <p style="margin:0 0 8px;"><strong>SWIFT:</strong> {{ $bank['swift'] }}</p>
         @endif
         <p style="margin:0 0 8px;"><strong>{{ $registration->is_international ? 'Transfer content' : 'Nội dung chuyển khoản' }}:</strong> {{ $transferContent }}</p>
-        <p style="margin:0;">{{ $registration->is_international ? 'Please send payment proof to info@vsir.vn or Zalo +84 772 649 011.' : 'Vui lòng gửi biên lai/chứng từ chuyển khoản qua email info@vsir.vn hoặc Zalo 0772 649 011.' }}</p>
+        <p style="margin:0;">{{ $registration->is_international ? 'Please send payment proof to info@vsir.vn or call +84 819 697 889.' : 'Vui lòng gửi biên lai/chứng từ chuyển khoản qua email info@vsir.vn hoặc gọi +84 819 697 889.' }}</p>
       </td>
     </tr>
   </table>

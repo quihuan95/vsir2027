@@ -22,7 +22,7 @@ return [
         'dates' => '17 - 18/04/2027',
         'venue' => 'Anya Premium Quy Nhơn',
         'email' => 'info@vsir.vn',
-        'phone' => '+84 772 649 011',
+        'phone' => '+84 819 697 889',
     ],
 
     'fees' => [

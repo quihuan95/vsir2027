@@ -8,6 +8,7 @@ use App\Services\RegistrationEmailService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Tests\TestCase;
@@ -104,6 +105,40 @@ class RegistrationSubmitTest extends TestCase
         $this->assertDatabaseHas('registrations', [
             'email' => 'fail@example.com',
             'guest_code' => 'VSIR27-R0001',
+        ]);
+    }
+
+    public function test_api_error_is_logged_as_failed_email(): void
+    {
+        Storage::fake('public');
+        Http::fake(['*' => Http::response('Service unavailable', 503)]);
+        config([
+            'registration.email.use_api' => true,
+            'registration.early_deadline' => now()->addMonth()->toDateString(),
+        ]);
+
+        $response = $this->post(route('registration.submit'), [
+            'scope' => 'domestic',
+            'title' => 'BS.',
+            'fullname' => 'Nguyen Van A',
+            'affiliation' => 'BV Cho Ray',
+            'position' => 'BS',
+            'day' => 1,
+            'month' => 1,
+            'year' => 1990,
+            'phone' => '0901234567',
+            'email' => 'api-failure@example.com',
+            'degree_file' => UploadedFile::fake()->create('degree.pdf', 100, 'application/pdf'),
+            'conference_checklist_item' => 'physician',
+            'payment_method' => 'bank-transfer',
+            'country' => 'VN',
+        ]);
+
+        $response->assertOk();
+        $this->assertDatabaseHas('email_logs', [
+            'recipient_email' => 'api-failure@example.com',
+            'template_key' => 'bank_transfer',
+            'status' => 'failed',
         ]);
     }
 

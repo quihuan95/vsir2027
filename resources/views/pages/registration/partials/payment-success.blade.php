@@ -105,10 +105,10 @@
 
       <div class="bank-transfer-actions">
         @if ($isInternational)
-          <p>Please send your payment proof to <a href="mailto:info@vsir.vn">info@vsir.vn</a> or Zalo <a href="tel:+84772649011">+84 772 649 011</a>.</p>
+          <p>Please send your payment proof to <a href="mailto:info@vsir.vn">info@vsir.vn</a> or call <a href="tel:+84819697889">+84 819 697 889</a>.</p>
           <p>A confirmation email has been sent to your registered email address.</p>
         @else
-          <p>Vui lòng gửi bằng chứng chuyển khoản qua email: <a href="mailto:info@vsir.vn">info@vsir.vn</a> hoặc Zalo: <a href="tel:+84772649011">+84 772 649 011</a>.</p>
+          <p>Vui lòng gửi bằng chứng chuyển khoản qua email: <a href="mailto:info@vsir.vn">info@vsir.vn</a> hoặc gọi: <a href="tel:+84819697889">+84 819 697 889</a>.</p>
           <p>Email xác nhận đã được gửi tới địa chỉ email đăng ký.</p>
         @endif
         <a href="{{ route('home') }}" class="result-action-btn">{{ $isInternational ? 'Back to home' : 'Về trang chủ' }}</a>

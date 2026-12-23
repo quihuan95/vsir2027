@@ -120,7 +120,7 @@ class RegistrationEmailService
             'addCC' => config('registration.email.cc'),
             'addBCC' => config('registration.email.bcc'),
             'template' => $html,
-        ]);
+        ])->throw();
     }
 
     private function resolveRegistrationTemplate(Registration $registration): string

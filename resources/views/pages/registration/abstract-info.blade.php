@@ -97,14 +97,14 @@
       @if ($isEnglish)
         <p><strong>Contact for Support:</strong></p>
         <p><strong>Conference Secretariat</strong></p>
-        <p><strong>Mr. Nhật Tú (Andy)</strong></p>
+        <p><strong>Ms. Quỳnh Anh (Alex Le)</strong></p>
         <p>Email: <a href="mailto:info@vsir.vn">info@vsir.vn</a></p>
-        <p>Whatsapp: <a href="tel:0772649011">+84 772 649 011</a></p>
+        <p>Phone: <a href="tel:+84819697889">+84 819 697 889</a></p>
       @else
         <p><strong>Nếu cần hỗ trợ vui lòng liên hệ với Ban Thư ký Hội nghị:</strong></p>
-        <p><strong>Mr. Nhật Tú (Andy)</strong></p>
+        <p><strong>Ms. Quỳnh Anh (Alex Le)</strong></p>
         <p>Email: <a href="mailto:info@vsir.vn">info@vsir.vn</a></p>
-        <p>SĐT: <a href="tel:0772649011">+84 772 649 011</a></p>
+        <p>SĐT: <a href="tel:+84819697889">+84 819 697 889</a></p>
       @endif
     </div>
 

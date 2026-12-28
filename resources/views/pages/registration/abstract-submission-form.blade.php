@@ -169,6 +169,17 @@
         </div>
     </div>
 
+    <div class="form-group">
+        <label for="headshot_file">
+            {{ $isInternational ? 'HEADSHOT' : 'Ảnh chân dung (Headshot)' }}
+            <small>(JPG, JPEG, PNG · {{ config('abstract.upload.max_kb') / 1024 }} MB)</small>
+        </label>
+        <div class="custom-file-upload">
+            <input type="file" class="form-control" id="headshot_file" name="headshot_file"
+                   accept=".jpg,.jpeg,.png">
+        </div>
+    </div>
+
     @if(!$isInternational)
     <div class="form-group">
         <label for="degree_file">Bằng cấp <sup class="require">*</sup> <small>(Phục vụ việc cấp CME)</small></label>

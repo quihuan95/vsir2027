@@ -111,6 +111,14 @@ body { color: var(--congress-ink); }
 .fee-table th { background: #e8f1f6; color: var(--congress-ink); }
 .fee-table td:last-child { text-align: center; }
 .fee-table th:last-child { text-align: center; }
+.sponsor-invitation .fee-table :is(th, td):not(:first-child) { text-align: center; }
+.sponsor-invitation .fee-table th:first-child { text-align: left; }
+.sponsor-invitation .sponsor-signature {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  text-align: center;
+}
 .note-box, .deadline-note { padding: 16px 20px; background: #eff6f9; border-left: 3px solid var(--congress-blue); margin-block: 16px; }
 .abstract-guide ol { padding-left: 24px; list-style: decimal; }
 .abstract-guide li + li { margin-top: 8px; }

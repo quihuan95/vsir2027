@@ -11,7 +11,7 @@ Route::view('/', 'pages.home.index')->name('home');
 
 Route::view('/abstracts-submit', 'pages.registration.abstract-info')->name('abstract');
 Route::view('/about/quy-nhon', 'pages.about.quy-nhon')->name('about.quy-nhon');
-Route::view('/sponsor/invitation', 'pages.updating', ['pageTitle' => 'Thư mời tài trợ / Sponsorship Invitation'])->name('sponsor.invitation');
+Route::view('/sponsor/invitation', 'pages.sponsor.invitation')->name('sponsor.invitation');
 Route::view('/galleries', 'pages.updating', ['pageTitle' => 'Thư viện ảnh / Galleries'])->name('galleries');
 
 Route::view('/about', 'pages.updating', ['pageTitle' => 'Hội nghị / About VSIR 2027'])->name('about');
